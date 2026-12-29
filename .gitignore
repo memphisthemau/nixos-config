@@ -1,0 +1,20 @@
+# Nix build output symlinks
+result
+result-*
+
+# direnv cache
+.direnv/
+
+# Local plaintext secrets and overrides
+.env
+.env.*
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+.vscode/
+
+# MacOS
+.DS_Store
+
