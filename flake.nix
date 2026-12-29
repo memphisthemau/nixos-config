@@ -36,7 +36,7 @@
 
             extraSpecialArgs = { inherit inputs; };
 	    users = {
-	      memphis = ./memphis.nix;
+	      memphis = ./home/memphis.nix;
 	    };
 	  };
 	}
