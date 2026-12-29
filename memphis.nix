@@ -8,18 +8,12 @@
     git
     jq
     tree
-
-    # Standard fonts.
     cascadia-code
-
     neovim
-    # Nerd fonts.
     nerd-fonts.caskaydia-cove
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
-
     ripgrep
-    vim
     yq
   ];
 
@@ -62,6 +56,11 @@
           vimcmd_symbol = "[<](bold green)";
         };
       };
+    };
+
+    vim = {
+      enable = true;
+      defaultEditor = true;
     };
 
     wezterm = {
