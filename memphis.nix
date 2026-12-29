@@ -30,6 +30,10 @@
   programs.home-manager.enable = true;
 
   programs = {
+    firefox = {
+      enable = true;
+    };
+
     gh = {
       enable = true;
       settings.git_protocol = "https";
