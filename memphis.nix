@@ -30,6 +30,11 @@
   programs.home-manager.enable = true;
 
   programs = {
+    gh = {
+      enable = true;
+      settings.git_protocol = "https";
+    };
+
     git = {
       enable = true;
       settings = {
