@@ -13,6 +13,7 @@
     jq
     tree
     cascadia-code
+    markdownlint-cli2
     nerd-fonts.caskaydia-cove
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
@@ -50,7 +51,7 @@
       enable = true;
       settings = {
         user = {
-          name = "memphis";
+          name = "Memphis";
           email = "38934943+memphisthemau@users.noreply.github.com";
           useConfigOnly = true;
         };
@@ -76,6 +77,10 @@
       defaultEditor = true;
       viAlias = true;
       vimAlias = true;
+      initLua = ''
+                vim.opt.textwidth = 79
+        	vim.opt.colorcolumn = "+1"
+      '';
     };
 
     wezterm = {

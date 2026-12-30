@@ -1,0 +1,16 @@
+{
+  "schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
+
+  // Files to lint when no file arguments are supplied.
+  "globs": [
+    "**/*.md"
+  ],
+
+  // Respect files and directories ignored by Git.
+  "gitignore": true,
+
+  // Keep normal command output uncluttered.
+  "noProgress": true,
+
+  "config": {}
+}

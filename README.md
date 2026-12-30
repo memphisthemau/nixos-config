@@ -1,0 +1,89 @@
+# nixos-config
+
+Flake-based NixOS configuration. The user environment is managed by
+[Home Manager](https://github.com/nix-community/home-manager), running as a
+NixOS module.
+
+## Repository Layout
+
+```text
+.
+├── flake.lock
+├── flake.nix
+├── home
+│   └── memphis
+│       └── default.nix
+├── hosts
+│   └── nixos
+│       ├── default.nix
+│       └── hardware-configuration.nix
+└── modules
+    ├── keyboard.nix
+    └── nix.nix
+```
+
+Home Manager runs as a NixOS module, `nixos-rebuild` applies every change,
+system or user.
+
+## Option and Package References
+
+- NixOS options: <https://search.nixos.org/options> or `man configuration.nix`.
+- Home Manager options:
+  <https://nix-community.github.io/home-manager/options.xhtml> or `man
+  home-configuration.nix`.
+- Packages: <https://search.nixos.org/packages> or `nix search nixpkgs <name>`.
+
+## Development Workflow
+
+Run every command from the repository root.
+
+- Stage new files before Nix can evaluate them. A flake can only see files that
+  Git tracks. Nix sees edits to tracked files without staging.
+
+```sh
+git add -A
+```
+
+- Format every `.nix` file in the tree. Works like `gofmt`.
+
+```sh
+nix fmt
+```
+
+- Evaluate flake outputs. Finds syntax errors, unknown options, and type
+  errors. It does not build anything.
+
+```sh
+nix flake check
+```
+
+- Build the full system closure into `./result`. This does not activate it.
+
+```sh
+nixos-rebuild --flake .#nixos build
+```
+
+- Review what will change: packages added, removed, or upgraded.
+
+```sh
+nix store diff-closures /run/current-system ./result
+```
+
+- (Optional) Activate now, but do not add to boot entry. A reboot returns to
+  the previous generation.
+
+```sh
+nixos-rebuild --flake .#nixos test --sudo
+```
+
+- Activate and make this the default boot entry.
+
+```sh
+nixos-rebuild --flake .#nixos switch --sudo
+```
+
+- Commit.
+
+```sh
+git commit -am "..."
+```
