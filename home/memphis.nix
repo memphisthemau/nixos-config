@@ -49,9 +49,9 @@
         user = {
           name = "memphis";
           email = "38934943+memphisthemau@users.noreply.github.com";
+          useConfigOnly = true;
         };
         init.defaultBranch = "main";
-        user.useConfigOnly = true;
       };
     };
 
