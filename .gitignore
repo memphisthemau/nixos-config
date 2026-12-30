@@ -8,6 +8,7 @@ result-*
 # Local plaintext secrets and overrides
 .env
 .env.*
+!.env.example
 
 # Editor temporary files
 *.swp

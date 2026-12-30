@@ -1,15 +1,18 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
     curl
-    git
     jq
     tree
     cascadia-code
-    neovim
     nerd-fonts.caskaydia-cove
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
@@ -29,8 +32,8 @@
       enableGitIntegration = true;
       options = {
         navigate = true;
-	side-by-side = true;
-	line-numbers = true;
+        side-by-side = true;
+        line-numbers = true;
       };
     };
 
@@ -68,9 +71,11 @@
       };
     };
 
-    vim = {
+    neovim = {
       enable = true;
       defaultEditor = true;
+      viAlias = true;
+      vimAlias = true;
     };
 
     wezterm = {
@@ -79,12 +84,12 @@
 
       settings = {
         color_scheme = "Catppuccin Frappe";
-	font_size = 11;
+        font_size = 11;
         font = lib.generators.mkLuaInline ''
           wezterm.font("CaskaydiaCove Nerd Font Mono")
         '';
-	# HarfBuzz text shaper.
-	font_shaper = "Harfbuzz";
+        # HarfBuzz text shaper.
+        font_shaper = "Harfbuzz";
         harfbuzz_features = [
           "calt=1"
           "clig=1"
@@ -99,11 +104,7 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
 
-      initContent = ''
-        bindkey -v
-      '';
-
-      shellAliases = {};
+      shellAliases = { };
 
       history = {
         size = 10000;

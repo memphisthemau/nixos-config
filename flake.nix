@@ -12,35 +12,31 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    ...
-  } @ inputs: {
-      # create a nixOS-system module i call 'nixos' (hostname)
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-
-      # define system architecture, so packages know how to install
+  outputs =
+    { nixpkgs, home-manager, ... }:
+    let
       system = "x86_64-linux";
-      
-      # let the modules include my inputs using the builtin 'specialArgs' attribute
-      specialArgs = { inherit inputs; };
-      modules = [
-        # Point to a Nix file containing my system configuration
-        ./configuration.nix
-	home-manager.nixosModules.home-manager
-	{
-	  home-manager = {
-	    useGlobalPkgs = true;
+    in
+    {
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        inherit system;
 
-            extraSpecialArgs = { inherit inputs; };
-	    users = {
-	      memphis = ./home/memphis.nix;
-	    };
-	  };
-	}
-      ];
+        modules = [
+          ./hosts/nixos
+
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+
+              users = {
+                memphis = ./home/memphis;
+              };
+            };
+          }
+        ];
+      };
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
     };
-  };
 }
