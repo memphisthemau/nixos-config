@@ -19,7 +19,7 @@
         	;; Double tap CapsLock: Esc
         	;; Single tap CapsLock: No action
         	(deflayermap (base)
-        	  caps (tap-dance 200 (
+        	  caps (tap-dance 280 (
         	    (tap-hold-press 0 180 XX lctl)
         	    esc
         	  ))
