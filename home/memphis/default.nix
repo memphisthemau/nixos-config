@@ -10,6 +10,7 @@
 
   home.packages = with pkgs; [
     curl
+    eza
     jq
     tree
     cascadia-code
@@ -109,7 +110,10 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
 
-      shellAliases = { };
+      shellAliases = {
+        ls = "eza";
+        lr = "ls --long --header --git --sort accessed";
+      };
 
       history = {
         size = 10000;
