@@ -6,6 +6,10 @@
 }:
 
 {
+  imports = [
+    ./kubernetes.nix
+  ];
+
   home.stateVersion = "26.11";
 
   home.packages = with pkgs; [
@@ -19,7 +23,7 @@
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
     ripgrep
-    yq
+    yq-go
   ];
 
   fonts.fontconfig.enable = true;

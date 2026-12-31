@@ -7,6 +7,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../modules/containers.nix
     ../../modules/keyboard.nix
     ../../modules/nix.nix
   ];
@@ -79,6 +80,7 @@
     memphis = {
       description = "memphisthemau";
       extraGroups = [
+        "docker"
         "networkmanager"
         "wheel"
       ];
