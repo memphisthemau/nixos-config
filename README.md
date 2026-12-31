@@ -70,7 +70,13 @@ nixos-rebuild --flake .#nixos switch --sudo
 - Commit the new hardware configuration.
 
 ```sh
-git add -am "Update hardware configuration for new machine" && git push
+git add -am "Update hardware configuration for new machine"
+```
+
+- Authenticate with Github and push the change.
+
+```sh
+git auth login && git push
 ```
 
 ## Development Workflow
