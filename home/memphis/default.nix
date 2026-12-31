@@ -7,9 +7,9 @@
 
 {
   imports = [
-    # ./ghostty.nix
     ./kubernetes.nix
     ./terminals.nix
+    ./shell.nix
   ];
 
   home.stateVersion = "26.11";
@@ -70,19 +70,6 @@
       };
     };
 
-    starship = {
-      enable = true;
-      enableZshIntegration = true;
-      settings = {
-        add_newline = true;
-        character = {
-          success_symbol = "[>](bold green)";
-          error_symbol = "[>](bold red)";
-          vimcmd_symbol = "[<](bold green)";
-        };
-      };
-    };
-
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -92,48 +79,6 @@
                 vim.opt.textwidth = 79
         	vim.opt.colorcolumn = "+1"
       '';
-    };
-
-    # wezterm = {
-    #   enable = true;
-    #   enableZshIntegration = true;
-
-    #   settings = {
-    #     color_scheme = "Catppuccin Frappe";
-    #     font_size = 10.5;
-    #     font = lib.generators.mkLuaInline ''
-    #       wezterm.font("CaskaydiaCove Nerd Font Mono")
-    #       h
-    #     '';
-    #     # HarfBuzz text shaper.
-    #     font_shaper = "Harfbuzz";
-    #     harfbuzz_features = [
-    #       "calt=1"
-    #       "clig=1"
-    #       "liga=1"
-    #     ];
-    #   };
-    # };
-
-    zsh = {
-      enable = true;
-      enableCompletion = true;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
-
-      shellAliases = {
-        ls = "eza";
-        ll = "ls --long --header --git";
-        lr = "ls --long --header --git --sort accessed";
-        lt = "ls --long --header --tree --sort accessed";
-      };
-
-      history = {
-        size = 10000;
-        save = 10000;
-      };
-
-      defaultKeymap = "viins";
     };
   };
 }
