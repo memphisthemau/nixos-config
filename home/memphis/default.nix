@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./ghostty.nix
     ./kubernetes.nix
   ];
 
@@ -94,7 +95,7 @@
 
       settings = {
         color_scheme = "Catppuccin Frappe";
-        font_size = 11;
+        font_size = 10.5;
         font = lib.generators.mkLuaInline ''
           wezterm.font("CaskaydiaCove Nerd Font Mono")
         '';
