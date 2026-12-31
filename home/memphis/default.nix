@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./editor.nix
     ./git.nix
     ./kubernetes.nix
     ./terminals.nix
@@ -42,17 +43,6 @@
 
     firefox = {
       enable = true;
-    };
-
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-      viAlias = true;
-      vimAlias = true;
-      initLua = ''
-                vim.opt.textwidth = 79
-        	vim.opt.colorcolumn = "+1"
-      '';
     };
   };
 }
