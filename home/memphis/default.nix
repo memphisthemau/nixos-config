@@ -7,8 +7,9 @@
 
 {
   imports = [
-    ./ghostty.nix
+    # ./ghostty.nix
     ./kubernetes.nix
+    ./terminals.nix
   ];
 
   home.stateVersion = "26.11";
@@ -93,25 +94,26 @@
       '';
     };
 
-    wezterm = {
-      enable = true;
-      enableZshIntegration = true;
+    # wezterm = {
+    #   enable = true;
+    #   enableZshIntegration = true;
 
-      settings = {
-        color_scheme = "Catppuccin Frappe";
-        font_size = 10.5;
-        font = lib.generators.mkLuaInline ''
-          wezterm.font("CaskaydiaCove Nerd Font Mono")
-        '';
-        # HarfBuzz text shaper.
-        font_shaper = "Harfbuzz";
-        harfbuzz_features = [
-          "calt=1"
-          "clig=1"
-          "liga=1"
-        ];
-      };
-    };
+    #   settings = {
+    #     color_scheme = "Catppuccin Frappe";
+    #     font_size = 10.5;
+    #     font = lib.generators.mkLuaInline ''
+    #       wezterm.font("CaskaydiaCove Nerd Font Mono")
+    #       h
+    #     '';
+    #     # HarfBuzz text shaper.
+    #     font_shaper = "Harfbuzz";
+    #     harfbuzz_features = [
+    #       "calt=1"
+    #       "clig=1"
+    #       "liga=1"
+    #     ];
+    #   };
+    # };
 
     zsh = {
       enable = true;
