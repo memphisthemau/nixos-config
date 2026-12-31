@@ -34,6 +34,10 @@
   programs.home-manager.enable = true;
 
   programs = {
+    calibre = {
+      enable = true;
+    };
+
     delta = {
       enable = true;
       enableGitIntegration = true;
