@@ -93,7 +93,7 @@ git add -A
 - Format every `.nix` file in the tree. Works like `gofmt`.
 
 ```sh
-nix fmt
+nix fmt -- --verbose --verbose --no-cache
 ```
 
 - Evaluate flake outputs. Finds syntax errors, unknown options, and type
