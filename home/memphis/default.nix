@@ -112,7 +112,9 @@
 
       shellAliases = {
         ls = "eza";
+        ll = "ls --long --header --git";
         lr = "ls --long --header --git --sort accessed";
+        lt = "ls --long --header --tree --sort accessed";
       };
 
       history = {
