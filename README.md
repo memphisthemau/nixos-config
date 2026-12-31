@@ -33,6 +33,46 @@ system or user.
   home-configuration.nix`.
 - Packages: <https://search.nixos.org/packages> or `nix search nixpkgs <name>`.
 
+## Installation Workflow
+
+- Clone the configuration directory.
+
+```sh
+REPO="https://github.com/memphisthemau/nixos-config.git" \
+nix-shell -p git && git clone "${REPO}"
+```
+
+- Generate the machine-specific hardware configuration.
+
+```sh
+nixos-generate-config --dir /tmp
+```
+
+- Copy the generated hardware configuration into the repository.
+
+```sh
+cp /tmp/hardware-configuration.nix
+"${REPO}"/hosts/<hostname>/hardware-configuration.nix
+```
+
+- Build the system.
+
+```sh
+nixos-rebuild --flake .#nixos build
+```
+
+- Activate and make this the default boot entry.
+
+```sh
+nixos-rebuild --flake .#nixos switch --sudo
+```
+
+- Commit the new hardware configuration.
+
+```sh
+git add -am "Update hardware configuration for new machine" && git push
+```
+
 ## Development Workflow
 
 Run every command from the repository root.
@@ -82,8 +122,8 @@ nixos-rebuild --flake .#nixos test --sudo
 nixos-rebuild --flake .#nixos switch --sudo
 ```
 
-- Commit.
+- Commit and push.
 
 ```sh
-git commit -am "..."
+git commit -am "..." && git push
 ```
