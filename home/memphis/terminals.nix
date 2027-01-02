@@ -46,7 +46,4 @@
       };
     };
   };
-
-  # Used by CLI applications that respect the TERMINAL variable.
-  home.sessionVariables.TERMINAL = "ghostty";
 }

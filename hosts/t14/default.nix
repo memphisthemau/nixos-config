@@ -16,6 +16,9 @@
   # Use XKB layout for virtual consoles.
   console.useXkbConfig = true;
 
+  # ThinkPad T14 provides the hardware rendering support required for Ghostty.
+  home-manager.users.memphis.home.sessionVariables.TERMINAL = "ghostty";
+
   # This option defines the first version of NixOS you have installed on this
   # particular machine, and is used to maintain compatibility with application
   # data (e.g. databases) created on older NixOS versions.
