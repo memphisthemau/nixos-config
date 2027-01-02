@@ -20,13 +20,15 @@
     curl
     eza
     jq
-    tree
     cascadia-code
     markdownlint-cli2
     nerd-fonts.caskaydia-cove
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
+    python315
     ripgrep
+    ruff
+    tree
     yq-go
   ];
 
@@ -43,6 +45,14 @@
 
     firefox = {
       enable = true;
+    };
+
+    uv = {
+      enable = true;
+      settings = {
+        python-downloads = "never";
+        python-preference = "only-system";
+      };
     };
   };
 }
