@@ -70,8 +70,16 @@
     wheelNeedsPassword = false;
   };
 
-  # Enable Zsh as login shell.
-  programs.zsh.enable = true;
+  programs = {
+    # Enable Zsh as login shell.
+    zsh.enable = true;
+
+    # Install LocalSend and permit receiving files from the local network.
+    localsend = {
+      enable = true;
+      openFirewall = true;
+    };
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
