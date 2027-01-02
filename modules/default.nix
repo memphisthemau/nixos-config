@@ -3,6 +3,7 @@
 {
   imports = [
     ./containers.nix
+    ./development.nix
     ./kanata.nix
     ./nix.nix
   ];

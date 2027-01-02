@@ -58,13 +58,13 @@ cp /tmp/hardware-configuration.nix
 - Build the system.
 
 ```sh
-nixos-rebuild --flake .#nixos build
+nixos-rebuild --flake ".#$(hostname -s)" build
 ```
 
 - Activate and make this the default boot entry.
 
 ```sh
-nixos-rebuild --flake .#nixos switch --sudo
+nixos-rebuild --flake ".#$(hostname -s)" switch --sudo
 ```
 
 - Commit the new hardware configuration.
@@ -106,7 +106,7 @@ nix flake check
 - Build the full system closure into `./result`. This does not activate it.
 
 ```sh
-nixos-rebuild --flake .#nixos build
+nixos-rebuild --flake ".#$(hostname -s)" build
 ```
 
 - Review what will change: packages added, removed, or upgraded.
@@ -119,13 +119,13 @@ nix store diff-closures /run/current-system ./result
   the previous generation.
 
 ```sh
-nixos-rebuild --flake .#nixos test --sudo
+nixos-rebuild --flake ".#$(hostname -s)" test --sudo
 ```
 
 - Activate and make this the default boot entry.
 
 ```sh
-nixos-rebuild --flake .#nixos switch --sudo
+nixos-rebuild --flake ".#$(hostname -s)" switch --sudo
 ```
 
 - Commit and push.
