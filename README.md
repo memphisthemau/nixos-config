@@ -133,3 +133,84 @@ nixos-rebuild --flake ".#$(hostname -s)" switch --sudo
 ```sh
 git commit -am "..." && git push
 ```
+
+## Package Update Workflow
+
+NixOS and Home Manager packages are pinned by `flake.lock`. Running
+`nixos-rebuild switch` without first updating the lock file will continue to
+use the existing pinned package versions.
+
+### Update the Local Repository
+
+```bash
+git switch main
+git pull --ff-only
+git status
+```
+
+### Update the Flake Inputs
+
+```bash
+nix flake update
+```
+
+This updates the `flake.lock` to the latest revisions allowed by `flake.nix`
+including `nixpkgs` and Home Manager.
+
+Review the changes.
+
+```bash
+git diff -- flake.lock
+```
+
+### Validate the Flake
+
+```bash
+nix flake check
+```
+
+### Build the Configuration without Activation
+
+The hostname must match a `nixConfigurations` entry in `flake.nix`.
+
+```bash
+nixos-rebuild --flake ".#$(hostname -s)" build
+```
+
+A successful build creates a `result` symlink pointing to the new system
+generation.
+
+### Review the Package Changes
+
+```bash
+nix store diff-closures /run/current-system ./result
+```
+
+### Activate the New Generation
+
+```bash
+nixos-rebuild --flake ".#$(hostname -s)" switch --sudo
+```
+
+Confirm the active generation.
+
+```bash
+nixos-rebuild list-generations
+```
+
+### Commit the Updated Lock File
+
+```bash
+git add flake.lock
+git commit -m "chore: update flake inputs"
+git push
+```
+
+### Rollback Problematic Update
+
+```bash
+nixos-rebuild switch --rollback --sudo
+```
+
+To select an older generation manually, reboot and choose it from the
+bootloader menu.
